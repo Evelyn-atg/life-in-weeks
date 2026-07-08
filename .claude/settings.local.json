@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:rd.me)",
+      "Bash(node -e ' *)",
+      "Bash(open *)",
+      "Read(//private/tmp/**)",
+      "Bash(curl -sL --max-time 20 \"https://rd.me/weeks\" -o rdweeks.html)",
+      "Bash(curl -sL --max-time 20 \"https://rd.me/_next/static/css/9ab9051983042227.css\" -o c1.css)",
+      "Bash(curl -sL --max-time 20 \"https://rd.me/_next/static/css/305ea19498e78f94.css\" -o c2.css)",
+      "Bash(grep -oiE '#[0-9a-f]{3,8}\\\\b' all.css)",
+      "Bash(node *)",
+      "Bash(curl -sL --max-time 25 \"https://rd.me/weeks\" -o rdweeks.html)",
+      "Bash(curl -sL --max-time 25 \"https://rd.me/_next/static/css/9ab9051983042227.css\" -o c1.css)",
+      "Bash(curl -sL --max-time 25 \"https://rd.me/_next/static/css/305ea19498e78f94.css\" -o c2.css)",
+      "Bash(curl -sL --max-time 25 \"https://rd.me/_next/static/chunks/app/weeks/page-3b6f6e61d2f5ab99.js\" -o weeks.js)",
+      "Bash(LC_ALL=C grep -oiE '.{0,80}compact.{0,80}' weeks.js)",
+      "Bash(LC_ALL=C grep -oiE '.{0,60}\\(scale|zoom|small|size|compact\\).{0,60}' weeks.js)",
+      "Bash(LC_ALL=C grep -oiE '.{0,60}compact.{0,60}' weeks.js)",
+      "Bash(LC_ALL=C grep -oiE '.{0,40}\\(scale|zoom|cellSize|boxSize|small\\).{0,40}' weeks.js)",
+      "Bash(LC_ALL=C grep -oiE '.{0,40}\\(Compact|View|toggle\\).{0,40}' weeks.js)",
+      "WebFetch(domain:github.com)",
+      "WebSearch",
+      "WebFetch(domain:ginatrapani.org)",
+      "WebFetch(domain:life-in-weeks.netlify.app)",
+      "WebFetch(domain:ginatrapani.github.io)",
+      "WebFetch(domain:weeks.ginatrapani.org)",
+      "Bash(gh auth *)",
+      "Bash(git config *)",
+      "Bash(git --version)",
+      "Bash(xxd)",
+      "Bash(sips *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -q -m 'Life in Weeks personal site *)",
+      "Bash(git branch *)"
+    ]
+  }
+}

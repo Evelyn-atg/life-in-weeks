@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life in Weeks — Zhu Zixin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#ffffff; --ink:#0a0a0a; --muted:#8b8b8b;
+    --pill-bd:#e8edf3; --future:#e8edf3;
+    --box:36px; --gap:3px; --radius:6px;
+  }
+  body{
+    font-family:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.4;
+    padding:0 20px 80px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1400px;margin:0 auto}
+
+  /* nav bar */
+  .navbar{
+    position:sticky;top:0;z-index:100;background:var(--bg);
+    padding:16px 20px;margin:0 -20px;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid #f0f0f0;
+  }
+  .navbar .name{
+    font-size:16px;font-weight:700;letter-spacing:-.01em;
+    color:var(--ink);text-decoration:none;
+  }
+  .navbar .name:hover{opacity:.7}
+  .navbar nav{display:flex;gap:24px}
+  .navbar nav a{
+    font-size:14px;color:var(--muted);text-decoration:none;
+    font-weight:500;transition:color .15s;
+  }
+  .navbar nav a:hover{color:var(--ink)}
+  .navbar nav a.active{color:var(--ink)}
+
+  /* hero title — starts large, shrinks on scroll, then sticks */
+  .hero{
+    padding:80px 0 40px;text-align:center;
+  }
+  .hero h1{
+    font-size:clamp(28px, 10vw, 72px);font-weight:800;letter-spacing:-.03em;
+    margin:0;transition:none;transform-origin:center top;
+  }
+  .hero .subtitle{
+    font-size:15px;color:var(--muted);margin-top:10px;
+  }
+
+  /* sticky header: shrunk title + decade tabs pinned on scroll */
+  .topbar{
+    position:sticky;top:53px;z-index:10;background:var(--bg);
+    padding:14px 0;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s;
+  }
+  .topbar.scrolled{border-bottom-color:#ededed}
+  .topbar h1{
+    font-size:20px;font-weight:700;letter-spacing:-.02em;
+    margin-bottom:10px;opacity:0;transform:translateY(-6px);
+    transition:opacity .25s,transform .25s;
+  }
+  .topbar.scrolled h1{opacity:1;transform:translateY(0)}
+
+  /* decade tabs */
+  .decades{display:flex;justify-content:space-between;gap:6px}
+  .decades button{
+    font:inherit;font-size:15px;color:var(--muted);cursor:pointer;
+    background:none;border:none;padding:5px 14px;border-radius:8px;
+    transition:background .15s,color .15s;
+  }
+  .decades button:hover{color:var(--ink);background:#f4f4f4}
+  .decades button.on{color:var(--ink);background:#e9e9e9;font-weight:500}
+
+  /* weeks flow — each row is its own flex container, boxes stretch to fill */
+  .weeks{margin-top:20px}
+  .week-row{display:flex;gap:var(--gap);align-items:stretch;margin-bottom:var(--gap)}
+  .week-row .box{
+    flex:1 1 0;height:var(--box);min-width:0;border-radius:var(--radius);
+    background:var(--future);border:1px solid var(--pill-bd);
+  }
+  .box.striped{
+    background-image:repeating-linear-gradient(
+      90deg, transparent, transparent 3px, rgba(0,0,0,.15) 3px, rgba(0,0,0,.15) 5px
+    );
+  }
+
+  .evt{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    font-size:16px;font-weight:600;line-height:1;white-space:nowrap;
+    height:var(--box);padding:0 11px;border-radius:7px;
+    background:#fff;border:1px solid var(--pill-bd);color:var(--ink);
+    box-shadow:0 1px 2px rgba(0,0,0,.05);
+  }
+  .evt .em{font-size:13px}
+  .evt.bd{
+    border:none;box-shadow:none;color:#3a3a3a;font-weight:500;
+  }
+
+  .controls{
+    display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:34px 0 0;
+    padding:16px 18px;background:#fafafa;border:1px solid #eee;border-radius:12px;
+  }
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:12px;color:var(--muted);font-weight:500}
+  .field input{
+    font:inherit;font-size:14px;padding:8px 10px;color:var(--ink);
+    border:1px solid #e2e2e2;border-radius:8px;background:#fff;
+  }
+  input[type=number]{width:80px}
+  .stats{display:flex;gap:30px;flex-wrap:wrap;margin:22px 0 30px}
+  .stat .n{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--muted)}
+  .compact-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    font:inherit;font-size:14px;color:var(--muted);cursor:pointer;
+    background:#f5f5f5;border:1px solid #e8e8e8;border-radius:99px;
+    padding:6px 16px;margin-bottom:18px;transition:all .15s;
+  }
+  .compact-wrap{text-align:center}
+  .compact-btn:hover{color:var(--ink);background:#ebebeb}
+  .compact-btn.on{color:var(--ink);background:#e2e2e2}
+
+  /* compact mode: smaller boxes, hide labels */
+  .wrap.compact .week-row .box{
+    max-height:4px;aspect-ratio:auto;border-radius:1px;
+  }
+  .wrap.compact .week-row{gap:1px;margin-bottom:1px}
+  .wrap.compact .evt{
+    font-size:0;padding:0;height:4px;border-radius:1px;
+    gap:0;border:none;overflow:hidden;
+  }
+  .wrap.compact .evt .em{font-size:0}
+
+  @media(max-width:720px){
+    body{padding:0 12px 60px}
+    .navbar{padding:14px 12px;margin:0 -12px}
+    .hero h1{font-size:34px}
+    :root{--box:24px;--gap:3px} .evt{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header class="navbar">
+  <a class="name" href="index.html">Zhu Zixin</a>
+  <nav>
+    <a href="index.html" class="active">Life in Weeks</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+<div class="wrap">
+  <div class="hero" id="hero">
+    <h1>My Life in Weeks</h1>
+    <p class="subtitle">Inspired by <a href="https://rd.me/weeks" style="color:var(--muted)">rd.me/weeks</a>, <a href="https://waitbutwhy.com/2014/05/life-weeks.html" style="color:var(--muted)">Wait But Why</a>, and <a href="https://github.com/ginatrapani/life-in-weeks" style="color:var(--muted)">Gina Trapani</a></p>
+  </div>
+  <div class="topbar" id="topbar">
+    <h1>My Life in Weeks</h1>
+    <div class="decades" id="decades"></div>
+  </div>
+  <div class="compact-wrap"><button class="compact-btn" id="compactBtn">🔍 Compact View</button></div>
+  <div class="weeks" id="weeks"></div>
+
+  <div class="stats" id="stats"></div>
+</div>
+<script>
+  const MS_WEEK = 6048e5;
+  const $ = id => document.getElementById(id);
+
+  // Era colors. First era (before school) is gray; the rest are soft pastels.
+  const ERAS = ['#dce4ed','#cfe4fb','#d6f0d8','#ffe6cc','#eadcfb','#fbd9e3','#fdf0c4','#d6f2ef'];
+
+  // Chapter-defining events: each starts a new colored era.
+  const EVENTS = [
+    { date:'2007-09-01', label:'Started kindergarten',       em:'💡' },
+    { date:'2010-09-01', label:'Started elementary school', em:'✏️' },
+    { date:'2014-09-01', label:'Started middle school',     em:'📚' },
+    { date:'2018-09-01', label:'Started high school',        em:'🏫' },
+    { date:'2021-09-01', label:'Started HKU',             em:'🎓' },
+    { date:'2026-06-30', label:'Graduated',                  em:'📜' },
+  ];
+
+  // World events + personal trips: point-in-time markers (do NOT change era color).
+  const WORLD = [
+    { date:'2005-06-01', label:'Huangshan with grandparents', em:'👴' },
+    { date:'2007-01-09', label:'iPhone launched',          em:'📱' },
+    { date:'2008-08-08', label:'Beijing Olympics',         em:'🏅' },
+    { date:'2012-07-15', label:'Summer in Lin an',      em:'⛰️' },
+    { date:'2012-12-21', label:'End of the world?',        em:'💀' },
+    { date:'2013-07-01', label:'Korea cruise',             em:'🚢' },
+    { date:'2015-11-26', label:'Honor of Kings launched',   em:'🎮' },
+    { date:'2016-05-15', label:'Scholarship',              em:'🥉' },
+    { date:'2016-10-01', label:'First iPhone 7 Plus',     em:'📱' },
+    { date:'2017-11-20', label:'Scholarship',              em:'🥉' },
+    { date:'2018-06-10', label:'Scholarship',              em:'🥈' },
+    { date:'2019-01-15', label:'UK',                       em:'🇬🇧' },
+    { date:'2018-07-06', label:'US–China trade war',   em:'🌐' },
+    { date:'2020-03-11', label:'COVID-19 pandemic',    em:'🦠' },
+    { date:'2021-06-01', label:'Dunhuang',                 em:'🏜️' },
+    { date:'2021-06-15', label:'HKU Entrance Scholarship', em:'🥉' },
+    { date:'2022-03-28', label:'Shanghai lockdown',    em:'🔒' },
+    { date:'2022-08-01', label:'LVMH internship',        em:'💼' },
+    { date:'2023-03-01', label:'Obsessed with Comp Lit', em:'📖' },
+    { date:'2023-05-01', label:'Ethiopia layover — first time in Africa', em:'🌍' },
+    { date:'2023-06-01', label:'Yale Summer School',        em:'🇺🇸' },
+    { date:'2023-09-01', label:'Securities firm internship', em:'💼' },
+    { date:'2024-01-01', label:'Driving licence',          em:'🚗' },
+    { date:'2024-04-25', label:'Singapore',               em:'🇸🇬' },
+    { date:'2024-05-25', label:'Taiwan',                  em:'🇹🇼' },
+    { date:'2024-06-10', label:'France & Italy',           em:'🇫🇷' },
+    { date:'2024-09-15', label:'Cambodia',                 em:'🇰🇭' },
+    { date:'2024-09-22', label:'Cheerleading base', em:'🤸' },
+    { date:'2024-10-01', label:'Prudential internship', em:'💼' },
+    { date:'2024-12-27', label:'US road trip', em:'🚗' },
+    { date:'2024-12-28', label:'Exchange at UNC', em:'🇺🇸' },
+    { date:'2025-03-01', label:'Costa Rica',             em:'🇨🇷' },
+    { date:'2025-04-18', label:'Niagara Falls',          em:'💧' },
+    { date:'2025-09-01', label:'Private equity internship', em:'💼' },
+    { date:'2026-05-01', label:'Business School RA',      em:'💼' },
+    { date:'2026-06-01', label:'Tibet',                  em:'🏔️' },
+  ];
+
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const wk = (a,b) => Math.floor((b-a)/MS_WEEK);
+
+  function hexA(hex,a){
+    const n=parseInt(hex.slice(1),16);
+    return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;
+  }
+  function render(){
+    const birth = new Date('2003-03-23');
+    const years = 90;
+    const total = years * 52;
+    const now = new Date();
+    const lived = Math.max(0, wk(birth, now));
+
+    // era boundaries (week index where each chapter color begins)
+    const eraStarts = [0].concat(
+      EVENTS.map(e => Math.max(0, wk(birth, new Date(e.date))))
+    ).sort((a,b)=>a-b);
+    const eraAt = i => {
+      let k=0; for (let j=0;j<eraStarts.length;j++) if (i>=eraStarts[j]) k=j;
+      return ERAS[k % ERAS.length];
+    };
+
+    // milestones -> label pills at their week index.
+    // bd = birthday (blends into the era color); big = major event (white pill)
+    const marks = {};
+    const add = (w,label,em,bd) => { if(!marks[w]) marks[w]=[]; marks[w].push({label,em,bd}); };
+    add(0, `Born ${MONTHS[birth.getMonth()]} ${birth.getDate()}, ${birth.getFullYear()}`, '👶', false);
+    for (let age=1; age<years; age++){
+      const d=new Date(birth); d.setFullYear(birth.getFullYear()+age);
+      add(Math.max(0,wk(birth,d)), `${age} in ${d.getFullYear()}`, '🎂', true);
+    }
+    EVENTS.forEach(e => add(Math.max(0,wk(birth,new Date(e.date))), e.label, e.em, false));
+    WORLD.forEach(e => add(Math.max(0,wk(birth,new Date(e.date))), e.label, e.em, false));
+
+    // striped ranges (e.g. lockdown period)
+    const STRIPED = [
+      { start:'2022-03-28', end:'2022-06-01' },
+    ];
+    const stripedAt = {};
+    STRIPED.forEach(s=>{
+      const a = Math.max(0, wk(birth, new Date(s.start)));
+      const b = Math.max(0, wk(birth, new Date(s.end)));
+      for(let i=a;i<=b;i++) stripedAt[i]=true;
+    });
+
+    // stats
+    const pct = Math.min(100, lived/total*100);
+    $('stats').innerHTML =
+      `<div class="stat"><div class="n">${lived.toLocaleString()}</div><div class="l">weeks lived</div></div>
+       <div class="stat"><div class="n">${(total-lived).toLocaleString()}</div><div class="l">expected weeks remaining</div></div>
+       <div class="stat"><div class="n">${pct.toFixed(1)}%</div><div class="l">of expected life</div></div>`;
+
+    // decade tabs
+    const nowDecade = Math.floor(lived/52/10);
+    const labels = ['Birth','Teens','20s','30s','40s','50s','60s','70s','80s','90s','100s'];
+    const nd = Math.ceil(years/10);
+    $('decades').innerHTML = Array.from({length:nd},(_,d)=>
+      `<button class="${d===nowDecade?'on':''}" data-w="${d*10*52}">${labels[d]||d*10+'s'}</button>`
+    ).join('');
+
+    // flow render — two-pass: measure labels, then pack rows to fill width
+    const box = $('weeks'); box.innerHTML='';
+    const boxes = [];
+    const containerWidth = box.clientWidth || 1400;
+    const gapPx = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 3;
+    const boxHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--box')) || 36;
+
+    // pre-compute items
+    const items = [];
+    for (let i=0;i<total;i++){
+      if (marks[i]) marks[i].forEach(m=>{
+        items.push({type:'label', idx:i, label:m.label, em:m.em, bd:m.bd});
+      });
+      items.push({type:'box', idx:i});
+    }
+
+    // measure label widths: render hidden, measure, remove
+    const measureDiv = document.createElement('div');
+    measureDiv.style.cssText='position:absolute;visibility:hidden;top:0;left:0';
+    document.body.appendChild(measureDiv);
+    const labelPxMap = new Map();
+    items.filter(it=>it.type==='label').forEach(it=>{
+      const t=document.createElement('span');
+      t.className='evt bd';
+      t.style.height=boxHeight+'px';
+      t.innerHTML=`<span class="em">${it.em}</span>${it.label}`;
+      measureDiv.appendChild(t);
+      labelPxMap.set(it, t.offsetWidth);
+    });
+    document.body.removeChild(measureDiv);
+
+    // pack rows greedily: fill until adding next item would exceed container
+    const rows = [];
+    let row = []; let rowPx = 0;
+    items.forEach(item=>{
+      const w = item.type==='box' ? boxHeight : labelPxMap.get(item);
+      const needed = rowPx===0 ? w : w + gapPx;
+      if(rowPx + needed > containerWidth && row.length > 0){
+        rows.push(row); row=[]; rowPx=0;
+      }
+      rowPx += (rowPx===0 ? w : w + gapPx);
+      row.push(item);
+    });
+    if(row.length) rows.push(row);
+
+    // render rows
+    rows.forEach(r=>{
+      const rowEl = document.createElement('div');
+      rowEl.className='week-row';
+      r.forEach(item=>{
+        if(item.type==='label'){
+          const t=document.createElement('span');
+          t.className='evt bd';
+          const lbg = item.idx<lived ? eraAt(item.idx) : 'var(--future)';
+          if(stripedAt[item.idx]){
+            t.style.background = `repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0,0,0,.2) 3px, rgba(0,0,0,.2) 5px), ${lbg}`;
+          } else {
+            t.style.background = lbg;
+          }
+          t.innerHTML=`<span class="em">${item.em}</span>${item.label}`;
+          rowEl.appendChild(t);
+        } else {
+          const c=document.createElement('div');
+          c.className='box' + (stripedAt[item.idx] ? ' striped' : '');
+          const bg = item.idx<lived ? eraAt(item.idx) : 'var(--future)';
+          if(stripedAt[item.idx]){
+            c.style.background = `repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0,0,0,.4) 3px, rgba(0,0,0,.4) 5px), ${bg}`;
+          } else {
+            c.style.background = bg;
+          }
+          rowEl.appendChild(c);
+          boxes[item.idx]=c;
+        }
+      });
+      box.appendChild(rowEl);
+    });
+
+    // decade tab -> scroll matching week into view
+    $('decades').querySelectorAll('button').forEach(b=>{
+      b.onclick=()=>{
+        const target=boxes[Math.min(+b.dataset.w, total-1)];
+        if(target) target.scrollIntoView({behavior:'smooth',block:'center'});
+      };
+    });
+  }
+
+  render();
+
+  // Compact view toggle
+  const btn = $('compactBtn');
+  btn.onclick = () => {
+    document.querySelector('.wrap').classList.toggle('compact');
+    btn.classList.toggle('on');
+    render();
+  };
+
+  // Scroll-driven hero shrink
+  (function(){
+    const hero = $('hero');
+    const topbar = $('topbar');
+    const heroH1 = hero.querySelector('h1');
+    const subtitle = hero.querySelector('.subtitle');
+
+    function onScroll(){
+      const rect = hero.getBoundingClientRect();
+      const heroBottom = hero.offsetTop + hero.offsetHeight;
+      const scrollY = window.scrollY;
+
+      // progress: 0 (top) → 1 (hero fully scrolled past)
+      const progress = Math.min(1, Math.max(0, scrollY / (heroBottom - 60)));
+
+      // scale hero title from 1 → 0.4, fade out
+      const scale = 1 - progress * 0.6;
+      const opacity = 1 - progress;
+      heroH1.style.transform = `scale(${scale})`;
+      heroH1.style.opacity = opacity;
+      subtitle.style.opacity = opacity;
+
+      // show sticky topbar title once hero is mostly gone
+      topbar.classList.toggle('scrolled', progress > 0.85);
+    }
+
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+</script>
+</body>
+</html>
